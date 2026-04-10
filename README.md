@@ -50,3 +50,20 @@ const botDetect = initBotDetect({
 ```
 
 Important: always compute the final decision on your server, not only in the browser.
+
+## Vercel deployment
+
+This repo is Vercel-ready:
+
+- Root page: `/` via `index.html`
+- API endpoint: `/api/events` via `api/events.js`
+
+After deploy, test:
+
+- `GET https://<your-project>.vercel.app/`
+- `GET https://<your-project>.vercel.app/api/events`
+
+Set optional environment variables in Vercel:
+
+- `BOT_DETECT_SITE_KEY` - validates incoming `siteKey`
+- `ALLOWED_ORIGINS` - comma-separated origins for CORS
