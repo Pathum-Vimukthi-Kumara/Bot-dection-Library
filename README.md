@@ -63,7 +63,21 @@ After deploy, test:
 - `GET https://<your-project>.vercel.app/`
 - `GET https://<your-project>.vercel.app/api/events`
 
-Set optional environment variables in Vercel:
+Set environment variables in Vercel:
 
 - `BOT_DETECT_SITE_KEY` - validates incoming `siteKey`
-- `ALLOWED_ORIGINS` - comma-separated origins for CORS
+- `ALLOWED_ORIGINS` - comma-separated origins for strict CORS (required)
+- `RATE_LIMIT_WINDOW_MS` - rate limit window in ms (default `60000`)
+- `RATE_LIMIT_MAX` - max requests per IP per window (default `60`)
+- `UPSTASH_REDIS_REST_URL` - Upstash Redis REST URL for event persistence
+- `UPSTASH_REDIS_REST_TOKEN` - Upstash Redis REST auth token
+- `UPSTASH_EVENTS_KEY` - Redis list key (default `bot_detect_events`)
+- `UPSTASH_MAX_EVENTS` - max kept events in Redis list (default `1000`)
+
+## Production hardening included
+
+- Strict CORS allowlist enforcement for `POST /api/events`
+- Per-IP rate limiting with response headers
+- Security headers (`X-Frame-Options`, `Referrer-Policy`, etc.)
+- Structured server-side event logging
+- Optional persistent logging to Upstash Redis (falls back to Vercel logs)
