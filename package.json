@@ -1,0 +1,22 @@
+{
+  "name": "bot-detect",
+  "version": "0.1.0",
+  "description": "Lightweight browser bot detection SDK with behavioral telemetry",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node ./scripts/smoke-test.js"
+  },
+  "keywords": [
+    "bot-detection",
+    "fraud-detection",
+    "browser",
+    "security"
+  ],
+  "author": "",
+  "license": "MIT"
+}
